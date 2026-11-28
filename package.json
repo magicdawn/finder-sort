@@ -1,52 +1,65 @@
 {
   "name": "@magicdawn/finder-sort",
+  "type": "module",
   "version": "0.4.0",
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
   "description": "Sort file names in order meaningful for humans (inspired by OSX Finder)",
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
-  "files": [
-    "lib"
-  ],
-  "scripts": {
-    "test": "ava",
-    "build": "tsc",
-    "prepublishOnly": "pnpm test && pnpm build"
-  },
+  "author": "Tomasz Wegrzanowski <Tomasz.Wegrzanowski@gmail.com>",
+  "license": "ISC",
+  "homepage": "https://github.com/magicdawn/finder-sort#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/magicdawn/finder-sort.git"
+  },
+  "bugs": {
+    "url": "https://github.com/magicdawn/finder-sort/issues"
   },
   "keywords": [
     "sort",
     "finder"
   ],
-  "author": "Tomasz Wegrzanowski <Tomasz.Wegrzanowski@gmail.com>",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/magicdawn/finder-sort/issues"
+  "exports": {
+    ".": "./lib/index.js"
   },
-  "homepage": "https://github.com/magicdawn/finder-sort#readme",
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc",
+    "prepublishOnly": "pnpm test && pnpm build",
+    "prepare": "husky",
+    "test:dev": "vitest",
+    "test-cover": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
   "devDependencies": {
-    "@magicdawn/prettier-config": "^0.0.3",
-    "@tsconfig/recommended": "^1.0.6",
-    "@types/node": "^20.14.2",
-    "ava": "^6.1.3",
-    "fast-sort": "^3.4.0",
-    "ts-node": "^10.9.2",
-    "tsd": "^0.31.0",
-    "typescript": "^5.4.5"
-  },
-  "ava": {
-    "extensions": [
-      "ts"
-    ],
-    "require": [
-      "ts-node/register"
-    ]
+    "@magicdawn/configs": "^0.0.4",
+    "@magicdawn/eslint-config": "^1.6.18",
+    "@tsconfig/recommended": "^1.0.14",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10",
+    "eslint-plugin-oxfmt": "^0.34.0",
+    "fast-sort": "^3.4.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17",
+    "oxfmt": "^0.80.0",
+    "tsd": "^0.33.0",
+    "typescript": "npm:@typescript/typescript6@^6",
+    "typescript-native": "npm:typescript@^7",
+    "vitest": "^5.1.0"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
-  "packageManager": "pnpm@9.3.0+sha512.ee7b93e0c2bd11409c6424f92b866f31d3ea1bef5fbe47d3c7500cdc3c9668833d2e55681ad66df5b640c61fa9dc25d546efa54d76d7f8bf54b13614ac293631",
-  "prettier": "@magicdawn/prettier-config"
+  "lint-staged": {
+    "*.{?(c|m)(j|t)s?(x),json,y?(a)ml}": [
+      "eslint --fix",
+      "oxfmt --write"
+    ],
+    "!*.{?(c|m)(j|t)s?(x),json,y?(a)ml}": [
+      "oxfmt --write --no-error-on-unmatched-pattern"
+    ]
+  }
 }
